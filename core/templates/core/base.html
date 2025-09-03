@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FixCore — ремонт компьютерной техники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <header class="fc-header">
+        <div class="container">
+            <a href="/" class="brand" style="text-decoration:none">
+                <span class="logo">⚡</span>
+                <span class="name">FixCore</span>
+            </a>
+            <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+            <nav class="nav" id="mobile-menu">
+                <a href="/services/">Услуги</a>
+                <a href="/price/">Прайс</a>
+                <a href="/works/">Наши работы</a>
+                <a href="/contacts/">Контакты</a>
+            </nav>
+            <a class="phone" href="tel:88003027886">8 (800) 302-78-86</a>
+            <button class="btn-profile" id="btnProfile" data-auth="{% if request.user.is_authenticated %}1{% else %}0{% endif %}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.5899 22C20.5899 18.13 16.7399 15 11.9999 15C7.25991 15 3.40991 18.13 3.40991 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="fc-footer">
+        <div class="container">
+            <span>© {{ now|default:"2025" }} FixCore</span>
+            <span>Быстрый и аккуратный ремонт ПК и ноутбуков</span>
+            {% if debug %}
+            <span style="margin-left: 20px; opacity: 0.6;">
+                <a href="/demo-404/" style="color: #64748b; text-decoration: none; font-size: 12px; padding: 4px 8px; border: 1px solid #64748b; border-radius: 4px; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(100, 116, 139, 0.1)'" onmouseout="this.style.background='transparent'">Demo 404</a>
+            </span>
+            {% endif %}
+        </div>
+    </footer>
+<!-- Master Call Modal -->
+<div id="masterModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeMasterModal()">×</button>
+    <h2 style="margin:0 0 20px; text-align:center">Вызов мастера</h2>
+    
+    <div class="master-steps">
+      <div class="step active" data-step="1">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Ваши контакты</h3>
+          <form id="masterForm" class="master-form">
+            <input type="text" name="name" placeholder="Ваше имя" required class="auth-input">
+            <input type="tel" name="phone" placeholder="Номер телефона" required class="auth-input">
+            <input type="email" name="email" placeholder="Email (необязательно)" class="auth-input">
+          </form>
+        </div>
+      </div>
+      
+      <div class="step" data-step="2">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Описание проблемы</h3>
+          <form class="master-form">
+            <select name="service" class="auth-input" style="background:rgba(16,20,27,.6)">
+              <option value="">Выберите тип услуги</option>
+              <option value="diagnostic">Диагностика</option>
+              <option value="repair">Ремонт компьютера</option>
+              <option value="laptop">Ремонт ноутбука</option>
+              <option value="tablet">Ремонт планшета</option>
+              <option value="windows">Установка Windows</option>
+              <option value="virus">Удаление вирусов</option>
+              <option value="data">Восстановление данных</option>
+              <option value="upgrade">Апгрейд</option>
+              <option value="other">Другое</option>
+            </select>
+            <textarea name="description" placeholder="Опишите проблему подробнее" class="auth-input" style="min-height:80px; resize:vertical"></textarea>
+          </form>
+        </div>
+      </div>
+      
+      <div class="step" data-step="3">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Подтверждение</h3>
+          <div class="confirmation-info">
+            <p><strong>Имя:</strong> <span id="confirmName"></span></p>
+            <p><strong>Телефон:</strong> <span id="confirmPhone"></span></p>
+            <p><strong>Email:</strong> <span id="confirmEmail"></span></p>
+            <p><strong>Услуга:</strong> <span id="confirmService"></span></p>
+            <p><strong>Описание:</strong> <span id="confirmDescription"></span></p>
+          </div>
+          <div class="master-actions">
+            <button class="btn btn-primary" onclick="submitMasterRequest()">Отправить заявку</button>
+            <button class="btn btn-ghost" onclick="closeMasterModal()">Отмена</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step-navigation">
+      <button class="btn btn-ghost" id="prevBtn" onclick="prevStep()" style="display:none">Назад</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Далее</button>
+    </div>
+  </div>
+</div>
+
+<div id="authModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="auth-forms">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-mode="login">Вход</button>
+        <button class="auth-tab" data-mode="register">Регистрация</button>
+      </div>
+      <div id="authError" class="auth-error hidden"></div>
+      <div class="auth-pane" id="pane-login">
+        <form method="post" action="/accounts/login/" onsubmit="return submitAuth(event, this)">
+          {% csrf_token %}
+          <input name="username" placeholder="Логин" required class="auth-input" />
+          <input name="password" type="password" placeholder="Пароль" required class="auth-input" />
+          <button class="btn btn-primary" style="width:100%">Войти</button>
+        </form>
+      </div>
+      <div class="auth-pane hidden" id="pane-register">
+        <form method="post" action="/accounts/register/" onsubmit="return submitAuth(event, this)">
+          {% csrf_token %}
+          <input name="username" placeholder="Логин" required class="auth-input" />
+          <input name="email" type="email" placeholder="E-mail" class="auth-input" />
+          <input name="phone" placeholder="Телефон" class="auth-input" />
+          <input name="password" type="password" placeholder="Пароль" required class="auth-input" />
+          <button class="btn btn-primary" style="width:100%">Создать аккаунт</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop"></div>
+</div>
+
+<script>
+  (function(){
+    const burger = document.querySelector('.burger');
+    const nav = document.getElementById('mobile-menu');
+    if(!burger || !nav) return;
+    burger.addEventListener('click', function(){
+      const isOpen = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    window.submitAuth = function(e, form){
+      e.preventDefault();
+      const data = new FormData(form);
+      const errorBox = document.getElementById('authError');
+      if(errorBox){ errorBox.classList.add('hidden'); errorBox.textContent = ''; }
+      fetch(form.action, { method:'POST', body:data, headers:{ 'Accept':'application/json' }})
+        .then(r=>r.json()).then(res=>{
+          if(res.ok && res.redirect){ window.location.href = res.redirect; return; }
+          if(errorBox){ errorBox.textContent = res.error || 'Ошибка'; errorBox.classList.remove('hidden'); }
+        }).catch(()=> alert('Ошибка сети'));
+      return false;
+    }
+  })();
+
+  (function(){
+    const btn = document.getElementById('btnProfile');
+    const modal = document.getElementById('authModal');
+    const closeBtn = document.getElementById('modalClose');
+    const tabs = document.querySelectorAll('.auth-tab');
+    const paneLogin = document.getElementById('pane-login');
+    const paneRegister = document.getElementById('pane-register');
+    if(!btn || !modal) return;
+    window.openAuthModal = (mode='login') => { 
+      modal.classList.remove('hidden');
+      document.body.classList.add('no-scroll');
+      if(mode==='register'){ paneRegister.classList.remove('hidden'); paneLogin.classList.add('hidden'); tabs[0].classList.remove('active'); tabs[1].classList.add('active'); }
+      else { paneLogin.classList.remove('hidden'); paneRegister.classList.add('hidden'); tabs[1].classList.remove('active'); tabs[0].classList.add('active'); }
+    };
+    const closeModal = () => { modal.classList.add('hidden'); document.body.classList.remove('no-scroll'); };
+    btn.addEventListener('click', () => {
+      const isAuth = btn.getAttribute('data-auth') === '1';
+      if(isAuth){ 
+        btn.classList.add('loading');
+        window.location.href = '/accounts/profile/'; 
+        return; 
+      }
+      window.openAuthModal('login');
+    });
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    tabs.forEach(t=>t.addEventListener('click', ()=> window.openAuthModal(t.getAttribute('data-mode'))));
+  })();
+
+  // Master Call Modal Functions
+  let currentStep = 1;
+  const totalSteps = 3;
+
+  function openMasterModal() {
+    document.getElementById('masterModal').classList.remove('hidden');
+    document.body.classList.add('no-scroll');
+    currentStep = 1;
+    updateStepDisplay();
+  }
+
+  function closeMasterModal() {
+    document.getElementById('masterModal').classList.add('hidden');
+    document.body.classList.remove('no-scroll');
+    currentStep = 1;
+    updateStepDisplay();
+    resetForm();
+  }
+
+  function nextStep() {
+    if (validateCurrentStep()) {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepDisplay();
+      }
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      updateStepDisplay();
+    }
+  }
+
+  function updateStepDisplay() {
+    // Hide all steps
+    document.querySelectorAll('.step').forEach(step => {
+      step.classList.remove('active');
+    });
+    
+    // Show current step
+    document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+    
+    // Update navigation buttons
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    prevBtn.style.display = currentStep > 1 ? 'inline-block' : 'none';
+    
+    if (currentStep === totalSteps) {
+      nextBtn.style.display = 'none';
+      updateConfirmation();
+    } else {
+      nextBtn.style.display = 'inline-block';
+      nextBtn.textContent = 'Далее';
+    }
+  }
+
+  function validateCurrentStep() {
+    if (currentStep === 1) {
+      const name = document.querySelector('input[name="name"]').value.trim();
+      const phone = document.querySelector('input[name="phone"]').value.trim();
+      
+      if (!name || !phone) {
+        alert('Пожалуйста, заполните имя и телефон');
+        return false;
+      }
+      
+      // Basic phone validation
+      if (!/^[\+]?[0-9\s\-\(\)]{10,}$/.test(phone)) {
+        alert('Пожалуйста, введите корректный номер телефона');
+        return false;
+      }
+    } else if (currentStep === 2) {
+      const service = document.querySelector('select[name="service"]').value;
+      const description = document.querySelector('textarea[name="description"]').value.trim();
+      
+      if (!service) {
+        alert('Пожалуйста, выберите тип услуги');
+        return false;
+      }
+      
+      if (!description) {
+        alert('Пожалуйста, опишите проблему');
+        return false;
+      }
+    }
+    
+    return true;
+  }
+
+  function updateConfirmation() {
+    const name = document.querySelector('input[name="name"]').value;
+    const phone = document.querySelector('input[name="phone"]').value;
+    const email = document.querySelector('input[name="email"]').value;
+    const service = document.querySelector('select[name="service"]').value;
+    const description = document.querySelector('textarea[name="description"]').value;
+    
+    const serviceNames = {
+      'diagnostic': 'Диагностика',
+      'repair': 'Ремонт компьютера',
+      'laptop': 'Ремонт ноутбука',
+      'tablet': 'Ремонт планшета',
+      'windows': 'Установка Windows',
+      'virus': 'Удаление вирусов',
+      'data': 'Восстановление данных',
+      'upgrade': 'Апгрейд',
+      'other': 'Другое'
+    };
+    
+    document.getElementById('confirmName').textContent = name;
+    document.getElementById('confirmPhone').textContent = phone;
+    document.getElementById('confirmEmail').textContent = email || 'Не указан';
+    document.getElementById('confirmService').textContent = serviceNames[service] || service;
+    document.getElementById('confirmDescription').textContent = description;
+  }
+
+  function submitMasterRequest() {
+    const formData = new FormData();
+    formData.append('name', document.querySelector('input[name="name"]').value);
+    formData.append('phone', document.querySelector('input[name="phone"]').value);
+    formData.append('email', document.querySelector('input[name="email"]').value);
+    formData.append('service', document.querySelector('select[name="service"]').value);
+    formData.append('description', document.querySelector('textarea[name="description"]').value);
+    
+    // Send to backend
+    fetch('/accounts/service-request/', {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json',
+        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.ok) {
+        showSuccessModal(data.telegram_sent || false);
+        closeMasterModal();
+      } else {
+        alert('Ошибка: ' + (data.error || 'Неизвестная ошибка'));
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Ошибка сети при отправке заявки');
+    });
+  }
+
+  function showSuccessModal(telegramSent = false) {
+    const successModal = document.createElement('div');
+    successModal.className = 'modal';
+    
+    let telegramStatus = '';
+    if (telegramSent) {
+      telegramStatus = '<p style="margin:8px 0 0; color:#4ade80; font-size:14px">📱 Уведомление отправлено администратору</p>';
+    } else {
+      telegramStatus = '<p style="margin:8px 0 0; color:#fbbf24; font-size:14px">⚠️ Уведомление администратору не отправлено</p>';
+    }
+    
+    successModal.innerHTML = `
+      <div class="modal-card" style="text-align:center; max-width:400px">
+        <div style="margin-bottom:20px">
+          <div style="width:60px; height:60px; background:linear-gradient(135deg, #00d4ff, #ff0096); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:24px">✓</div>
+          <h2 style="margin:0 0 12px; color:#fff">Заявка отправлена!</h2>
+          <p style="margin:0; color:var(--muted); line-height:1.5">Мастер свяжется с вами в течение 30 минут. Спасибо за обращение!</p>
+          ${telegramStatus}
+        </div>
+        <button class="btn btn-primary" onclick="closeSuccessModal()" style="width:100%">Отлично</button>
+      </div>
+    `;
+    
+    document.body.appendChild(successModal);
+    document.body.classList.add('no-scroll');
+    
+    // Close modal when clicking outside
+    successModal.addEventListener('click', function(e) {
+      if (e.target === successModal) {
+        closeSuccessModal();
+      }
+    });
+  }
+
+  function closeSuccessModal() {
+    const successModal = document.querySelector('.modal:last-child');
+    if (successModal) {
+      successModal.remove();
+      document.body.classList.remove('no-scroll');
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('masterForm').reset();
+    document.querySelector('select[name="service"]').value = '';
+    document.querySelector('textarea[name="description"]').value = '';
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('masterModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeMasterModal();
+    }
+  });
+</script>
+</body>
+</html>
+

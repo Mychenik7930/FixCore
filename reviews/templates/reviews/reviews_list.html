@@ -1,0 +1,354 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="container" style="padding:32px 0 56px">
+  <h1 class="section-title" style="text-align:left">Все отзывы</h1>
+  
+  {% if user.is_authenticated %}
+  <div class="review-form-container" style="margin-bottom:32px">
+    <h3 style="margin:0 0 16px">Оставить отзыв</h3>
+    <form id="reviewForm" method="post" action="/reviews/create/">
+      {% csrf_token %}
+      <div style="display:grid; gap:12px; max-width:400px">
+        <input type="text" name="name" placeholder="Ваше имя" required class="auth-input" />
+        <div class="rating-selector">
+          <label style="color:var(--muted); font-size:14px; margin-bottom:8px; display:block">Оценка:</label>
+          <div class="star-rating">
+            <input type="radio" name="rating" value="1" id="star1">
+            <label for="star1" class="star">★</label>
+            <input type="radio" name="rating" value="2" id="star2">
+            <label for="star2" class="star">★</label>
+            <input type="radio" name="rating" value="3" id="star3">
+            <label for="star3" class="star">★</label>
+            <input type="radio" name="rating" value="4" id="star4">
+            <label for="star4" class="star">★</label>
+            <input type="radio" name="rating" value="5" id="star5" checked>
+            <label for="star5" class="star">★</label>
+          </div>
+        </div>
+        <textarea name="text" placeholder="Ваш отзыв" required class="auth-input" style="min-height:80px; resize:vertical"></textarea>
+        <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+      </div>
+    </form>
+  </div>
+  {% else %}
+  <div class="auth-required-message" style="margin-bottom:32px">
+    <p>Чтобы оставить отзыв, нужно войти в аккаунт</p>
+    <button onclick="window.openAuthModal('login')" class="btn btn-primary">Войти</button>
+  </div>
+  {% endif %}
+  
+  <div class="works-grid">
+    {% for r in reviews %}
+    <article class="work-card">
+      <div class="review-header">
+        <div>
+          <h3 style="margin:0 0 6px">{{ r.name }}</h3>
+          <div class="review-rating" style="margin:0 0 8px">
+            {% for i in "12345" %}
+              <span class="review-star {% if forloop.counter <= r.rating %}active{% endif %}">★</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% if user.is_authenticated and user == r.user %}
+        <div class="review-actions">
+          <button class="btn-edit" onclick="editReview({{ r.id }})" title="Редактировать">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </button>
+          <button class="btn-delete" onclick="deleteReview({{ r.id }})" title="Удалить">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3,6 5,6 21,6"/>
+              <path d="M19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"/>
+              <line x1="10" y1="11" x2="10" y2="17"/>
+              <line x1="14" y1="11" x2="14" y2="17"/>
+            </svg>
+          </button>
+        </div>
+        {% endif %}
+      </div>
+      <p style="color:var(--muted)">{{ r.text }}</p>
+      <span style="color:var(--muted);font-size:12px">{{ r.created_at|date:'d.m.Y H:i' }}</span>
+    </article>
+    {% empty %}
+    <p style="color:var(--muted)">Отзывов пока нет</p>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+// Обработка звезд рейтинга
+document.addEventListener('DOMContentLoaded', function() {
+  const stars = document.querySelectorAll('.star-rating .star');
+  const inputs = document.querySelectorAll('.star-rating input[type="radio"]');
+  
+  function updateStars(selectedValue) {
+    stars.forEach((star, index) => {
+      if (index < selectedValue) {
+        star.style.color = '#ffd700';
+        star.style.textShadow = '0 0 12px rgba(255, 215, 0, 0.7)';
+      } else {
+        star.style.color = '#64748b';
+        star.style.textShadow = 'none';
+      }
+    });
+  }
+  
+  // Обработка клика по звезде
+  stars.forEach((star, index) => {
+    star.addEventListener('click', function() {
+      const value = index + 1;
+      const input = document.getElementById(`star${value}`);
+      input.checked = true;
+      updateStars(value);
+    });
+    
+    // Hover эффекты
+    star.addEventListener('mouseenter', function() {
+      const value = index + 1;
+      updateStars(value);
+    });
+  });
+  
+  // Сброс при уходе мыши
+  document.querySelector('.star-rating').addEventListener('mouseleave', function() {
+    const checkedInput = document.querySelector('.star-rating input[type="radio"]:checked');
+    if (checkedInput) {
+      const value = parseInt(checkedInput.value);
+      updateStars(value);
+    }
+  });
+  
+  // Инициализация с выбранной звездой
+  const checkedInput = document.querySelector('.star-rating input[type="radio"]:checked');
+  if (checkedInput) {
+    const value = parseInt(checkedInput.value);
+    updateStars(value);
+  }
+});
+
+// Обработка отправки формы
+document.getElementById('reviewForm')?.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = this;
+  const data = new FormData(form);
+  
+  // Добавляем CSRF токен в заголовки
+  const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  
+  fetch(form.action, {
+    method: 'POST',
+    body: data,
+    headers: { 
+      'Accept': 'application/json',
+      'X-CSRFToken': csrfToken
+    }
+  })
+  .then(r => {
+    if (!r.ok) {
+      throw new Error(`HTTP ${r.status}`);
+    }
+    return r.json();
+  })
+  .then(res => {
+    if (res.ok) {
+      alert('Отзыв добавлен!');
+      window.location.reload();
+    } else {
+      alert(res.error || 'Ошибка');
+    }
+  })
+  .catch(err => {
+    console.error('Ошибка:', err);
+    alert('Ошибка сети: ' + err.message);
+  });
+});
+
+// Edit Review Functions
+function editReview(reviewId) {
+  // Get review data
+  fetch(`/reviews/edit/${reviewId}/`, {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json',
+      'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+    }
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.ok) {
+      showEditModal(data.review);
+    } else {
+      alert('Ошибка загрузки отзыва');
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Ошибка сети');
+  });
+}
+
+function showEditModal(review) {
+  const editModal = document.createElement('div');
+  editModal.className = 'modal';
+  editModal.innerHTML = `
+    <div class="modal-card" style="max-width:500px">
+      <button class="modal-close" onclick="closeEditModal()">×</button>
+      <h2 style="margin:0 0 20px; text-align:center">Редактировать отзыв</h2>
+      
+      <form id="editReviewForm" class="master-form">
+        <input type="text" name="name" placeholder="Ваше имя" required class="auth-input" value="${review.name}">
+        
+        <div class="rating-selector">
+          <label style="color:var(--muted); font-size:14px; margin-bottom:8px; display:block">Оценка:</label>
+          <div class="star-rating" id="editStarRating">
+            <input type="radio" name="rating" value="1" id="editStar1" ${review.rating == 1 ? 'checked' : ''}>
+            <label for="editStar1" class="star">★</label>
+            <input type="radio" name="rating" value="2" id="editStar2" ${review.rating == 2 ? 'checked' : ''}>
+            <label for="editStar2" class="star">★</label>
+            <input type="radio" name="rating" value="3" id="editStar3" ${review.rating == 3 ? 'checked' : ''}>
+            <label for="editStar3" class="star">★</label>
+            <input type="radio" name="rating" value="4" id="editStar4" ${review.rating == 4 ? 'checked' : ''}>
+            <label for="editStar4" class="star">★</label>
+            <input type="radio" name="rating" value="5" id="editStar5" ${review.rating == 5 ? 'checked' : ''}>
+            <label for="editStar5" class="star">★</label>
+          </div>
+        </div>
+        
+        <textarea name="text" placeholder="Ваш отзыв" required class="auth-input" style="min-height:80px; resize:vertical">${review.text}</textarea>
+        
+        <div class="master-actions">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <button type="button" class="btn btn-ghost" onclick="closeEditModal()">Отмена</button>
+        </div>
+      </form>
+    </div>
+  `;
+  
+  document.body.appendChild(editModal);
+  document.body.classList.add('no-scroll');
+  
+  // Initialize star rating for edit modal
+  initializeEditStarRating();
+  
+  // Handle form submission
+  document.getElementById('editReviewForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    
+    fetch(`/reviews/edit/${review.id}/`, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json',
+        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.ok) {
+        alert('Отзыв обновлен!');
+        closeEditModal();
+        window.location.reload();
+      } else {
+        alert('Ошибка: ' + (data.error || 'Неизвестная ошибка'));
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Ошибка сети при обновлении отзыва');
+    });
+  });
+  
+  // Close modal when clicking outside
+  editModal.addEventListener('click', function(e) {
+    if (e.target === editModal) {
+      closeEditModal();
+    }
+  });
+}
+
+function initializeEditStarRating() {
+  const stars = document.querySelectorAll('#editStarRating .star');
+  const inputs = document.querySelectorAll('#editStarRating input[type="radio"]');
+  
+  function updateStars(selectedValue) {
+    stars.forEach((star, index) => {
+      if (index < selectedValue) {
+        star.style.color = '#ffd700';
+        star.style.textShadow = '0 0 12px rgba(255, 215, 0, 0.7)';
+      } else {
+        star.style.color = '#64748b';
+        star.style.textShadow = 'none';
+      }
+    });
+  }
+  
+  // Handle clicks
+  stars.forEach((star, index) => {
+    star.addEventListener('click', function() {
+      const value = index + 1;
+      const input = document.getElementById(`editStar${value}`);
+      input.checked = true;
+      updateStars(value);
+    });
+    
+    // Hover effects
+    star.addEventListener('mouseenter', function() {
+      const value = index + 1;
+      updateStars(value);
+    });
+  });
+  
+  // Reset on mouse leave
+  document.querySelector('#editStarRating').addEventListener('mouseleave', function() {
+    const checkedInput = document.querySelector('#editStarRating input[type="radio"]:checked');
+    if (checkedInput) {
+      const value = parseInt(checkedInput.value);
+      updateStars(value);
+    }
+  });
+  
+  // Initialize with current rating
+  const checkedInput = document.querySelector('#editStarRating input[type="radio"]:checked');
+  if (checkedInput) {
+    const value = parseInt(checkedInput.value);
+    updateStars(value);
+  }
+}
+
+function closeEditModal() {
+  const editModal = document.querySelector('.modal:last-child');
+  if (editModal) {
+    editModal.remove();
+    document.body.classList.remove('no-scroll');
+  }
+}
+
+function deleteReview(reviewId) {
+  if (confirm('Вы уверены, что хотите удалить этот отзыв?')) {
+    fetch(`/reviews/delete/${reviewId}/`, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.ok) {
+        alert('Отзыв удален!');
+        window.location.reload();
+      } else {
+        alert('Ошибка при удалении отзыва');
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Ошибка сети при удалении отзыва');
+    });
+  }
+}
+</script>
+{% endblock %}

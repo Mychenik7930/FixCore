@@ -1,0 +1,57 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="container" style="padding:40px 0 56px">
+  <h1 class="section-title" style="text-align:left">Полный прайс</h1>
+  <div class="price-table">
+    <div class="price-row price-head"><span>Услуга</span><span>Стоимость</span></div>
+    <div class="price-row"><span>Выезд мастера по городу</span><span>бесплатно</span></div>
+    <div class="price-row"><span>Диагностика устройства</span><span>бесплатно</span></div>
+    <div class="price-row"><span>Установка драйверов</span><span>от 150 ₽</span></div>
+    <div class="price-row"><span>Перепрошивка BIOS</span><span>от 500 ₽</span></div>
+    <div class="price-row"><span>Настройка компьютера</span><span>от 150 ₽</span></div>
+    <div class="price-row"><span>Установка/настройка программ</span><span>от 150 ₽</span></div>
+    <div class="price-row"><span>Переустановка Windows</span><span>от 450 ₽</span></div>
+    <div class="price-row"><span>Восстановление данных (флешка)</span><span>от 300 ₽</span></div>
+    <div class="price-row"><span>Восстановление данных (HDD/SSD)</span><span>от 300 ₽</span></div>
+    <div class="price-row"><span>Удаление вирусов</span><span>от 300 ₽</span></div>
+  </div>
+
+  <h2 class="price-group-title">Ремонт компьютера</h2>
+  <div class="price-table">
+    <div class="price-row"><span>Замена/ремонт материнской платы</span><span>от 500 ₽</span></div>
+    <div class="price-row"><span>Замена/ремонт видеокарты</span><span>от 350 ₽</span></div>
+    <div class="price-row"><span>Замена/ремонт блока питания</span><span>от 350 ₽</span></div>
+    <div class="price-row"><span>Замена кулера в блоке питания</span><span>от 200 ₽</span></div>
+    <div class="price-row"><span>Замена/установка процессора</span><span>от 200 ₽</span></div>
+    <div class="price-row"><span>Чистка компьютера от пыли</span><span>от 200 ₽</span></div>
+    <div class="price-row"><span>Замена термопасты на процессоре</span><span>от 200 ₽</span></div>
+    <div class="price-row"><span>Замена жёсткого диска</span><span>от 200 ₽</span></div>
+    <div class="price-row"><span>Сборка компьютера на заказ</span><span>от 500 ₽</span></div>
+  </div>
+
+  <h2 class="price-group-title">Ремонт других устройств</h2>
+  <div class="price-table">
+    <div class="price-row"><span>Ремонт ноутбука</span><span>от 300 ₽</span></div>
+    <div class="price-row"><span>Ремонт планшета</span><span>от 450 ₽</span></div>
+    <div class="price-row"><span>Ремонт моноблока</span><span>от 300 ₽</span></div>
+  </div>
+
+  <h2 class="price-group-title">Услуги для организаций</h2>
+  <div class="price-table">
+    <div class="price-row"><span>ИТ-аутсорсинг</span><span>от 1000 ₽</span></div>
+    <div class="price-row"><span>Обслуживание серверов</span><span>от 3000 ₽</span></div>
+    <div class="price-row"><span>Обслуживание компьютеров</span><span>от 1000 ₽</span></div>
+    <div class="price-row"><span>Услуги системного администратора</span><span>от 1000 ₽</span></div>
+    <div class="price-row"><span>Обслуживание локальных сетей</span><span>от 2000 ₽</span></div>
+  </div>
+
+  <h2 class="price-group-title">Ремонтируем все фирмы компьютеров</h2>
+  <ul class="brand-list">
+    <li>Acer</li><li>DELL</li><li>Asus</li><li>Apple</li><li>HP</li><li>Samsung</li><li>Toshiba</li><li>MSI</li><li>Lenovo</li><li>Xiaomi</li><li>Honor</li>
+  </ul>
+</section>
+{% endblock %}
+
+

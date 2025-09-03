@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="container" style="padding:32px 0 56px">
+  <h1 class="section-title" style="text-align:left">Контакты</h1>
+  <div class="tile" style="display:grid; gap:12px">
+    <div>
+      <h3 style="margin:0 0 6px">Юридический адрес</h3>
+      <p class="muted" style="margin:0">{{ address }}</p>
+    </div>
+    <div>
+      <h3 style="margin:10px 0 6px">Режим работы</h3>
+      <p class="muted" style="margin:0">{{ hours }}</p>
+    </div>
+    <div>
+      <h3 style="margin:10px 0 6px">Телефон</h3>
+      <p class="muted" style="margin:0"><a class="phone" href="tel:{{ phone }}">{{ phone }}</a></p>
+    </div>
+    <div>
+      <h3 style="margin:10px 0 6px">E‑mail</h3>
+      <p class="muted" style="margin:0"><a class="phone" href="mailto:{{ email }}">{{ email }}</a></p>
+    </div>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+      <a class="btn btn-primary" href="tel:{{ phone }}">Позвонить нам</a>
+      <a class="btn btn-ghost" href="https://t.me/" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn btn-ghost" href="mailto:{{ email }}">Написать на e‑mail</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

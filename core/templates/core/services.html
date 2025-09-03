@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="container" style="padding:32px 0 56px">
+  <h1 class="section-title" style="text-align:left">Услуги FixCore</h1>
+  <div class="service-grid">
+    {% for s in items %}
+    <article class="service-card">
+      <svg class="service-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="48" height="36" rx="4" stroke="url(#g{{ forloop.counter }})" stroke-width="3"/>
+        <rect x="20" y="20" width="24" height="12" rx="2" fill="url(#g{{ forloop.counter }})"/>
+        <defs>
+          <linearGradient id="g{{ forloop.counter }}" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7c5cff"/>
+            <stop offset="1" stop-color="#4fd1c5"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <h3 class="service-title">{{ s.title }}</h3>
+      <p class="service-text">{{ s.text }}</p>
+      <div class="service-actions">
+        <button class="btn btn-primary js-stub" data-action="order">Заказать</button>
+        <button class="btn btn-ghost js-stub" data-action="prices">Смотреть цены</button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="tile" style="margin-top:22px">
+    <h2 style="margin:0 0 8px">Хотите узнать больше?</h2>
+    <p class="muted" style="margin:0 0 10px">Мы выполняем гораздо больше работ. Позвоните нам — расскажем, подберём решение и назовём ориентировочную стоимость.</p>
+    <a class="btn btn-primary" href="tel:+79000000000">Позвонить</a>
+  </div>
+  <script>
+    (function(){
+      const buttons = document.querySelectorAll('.js-stub');
+      buttons.forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const type = btn.getAttribute('data-action');
+          if(type === 'order' && window.openAuthModal){
+            window.openAuthModal('login');
+            return;
+          }
+          if(type === 'prices'){
+            btn.classList.add('loading');
+            setTimeout(()=>{
+              btn.classList.remove('loading');
+              const note = document.createElement('div');
+              note.className = 'stub-note';
+              note.textContent = 'Пожалуйста, позвоните нам — подберём услугу и цену.';
+              btn.parentElement.appendChild(note);
+              setTimeout(()=> note.remove(), 3500);
+            }, 1200);
+          }
+        });
+      });
+    })();
+  </script>
+</section>
+{% endblock %}
+

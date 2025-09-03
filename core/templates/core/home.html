@@ -1,0 +1,281 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="promo container">
+  <div class="promo-card">
+    <div class="promo-text">
+      <h2>Ремонт компьютеров в Чите</h2>
+      <p>Выезд мастера за 30–60 минут. Чистка, апгрейд, установка Windows, спасение данных.</p>
+      <button class="btn btn-primary" onclick="openMasterModal()">Вызвать мастера</button>
+    </div>
+    <div class="promo-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="laptop">
+        <div class="screen"></div>
+        <div class="base"></div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="info container" id="help">
+  <h2 class="section-title">Компьютерная помощь в Чите</h2>
+  <div class="info-grid">
+    <article class="tile tile-wide">
+      <div class="tile-text">
+        <h3>Ремонт ПК на дому</h3>
+        <p>В 80% случаев мастер решит проблему у вас дома. Сложные случаи — в сервисе с профессиональным оборудованием.</p>
+      </div>
+      <div class="tile-art" aria-hidden="true">
+        <svg class="pc-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="48" height="36" rx="4" stroke="url(#pcGradient)" stroke-width="2"/>
+          <rect x="20" y="20" width="24" height="12" rx="2" fill="url(#pcGradient)"/>
+          <rect x="16" y="48" width="32" height="4" rx="2" fill="url(#pcGradient)"/>
+          <rect x="28" y="52" width="8" height="2" rx="1" fill="url(#pcGradient)"/>
+          <defs>
+            <linearGradient id="pcGradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7c5cff"/>
+              <stop offset="1" stop-color="#4fd1c5"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </article>
+
+    <article class="tile">
+      <h3>Выезд + Диагностика = 0 руб.</h3>
+      <p>Бесплатный выезд по Чите. Мастер проведёт диагностику и назовёт окончательную стоимость ремонта.</p>
+    </article>
+
+    <article class="tile">
+      <h3>Гарантия до 3 лет</h3>
+      <p>Гарантия на работу специалиста до 1 года и на установленные комплектующие — до 3 лет.</p>
+    </article>
+
+    <article class="tile">
+      <h3>Опытные специалисты</h3>
+      <p>Сертифицированные мастера со стажем. Знание программных и аппаратных методов ремонта.</p>
+    </article>
+  </div>
+</section>
+
+<section id="services" class="services container">
+  <h2>Популярные услуги</h2>
+  <div class="cards">
+    <article class="card"><h3>Компьютерный мастер</h3><p>Диагностика, настройка, сборка и апгрейд.</p></article>
+    <article class="card"><h3>Ремонт ноутбуков</h3><p>Замена матриц, клавиатур, чистка, питание.</p></article>
+    <article class="card"><h3>Ремонт планшетов</h3><p>Экран, аккумулятор, разъёмы, прошивка.</p></article>
+    <article class="card"><h3>ИТ-аутсорсинг</h3><p>Поддержка офисов и малого бизнеса.</p></article>
+  </div>
+</section>
+
+<section class="container" id="price">
+  <div class="tile" style="margin-top:18px">
+    <h2 style="margin:0 0 10px">Цены (кратко)</h2>
+    <div class="price-mini">
+      <div><span>Диагностика</span><strong>бесплатно</strong></div>
+      <div><span>Переустановка Windows</span><strong>от 450 ₽</strong></div>
+      <div><span>Настройка ПО</span><strong>от 150 ₽</strong></div>
+      <div><span>Удаление вирусов</span><strong>от 300 ₽</strong></div>
+    </div>
+    <a class="btn btn-primary" href="/price/" style="margin-top:12px; display:inline-flex">Смотреть весь прайс</a>
+  </div>
+</section>
+
+<section class="works container" id="works">
+  <h2 class="section-title">Недавно выполненные работы</h2>
+  <div class="works-grid">
+    <article class="work-card">
+      <div class="work-img">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop" alt="Ремонт компьютера. Чита" loading="lazy" decoding="async">
+      </div>
+      <h3>Ремонт компьютера. Чита</h3>
+      <a class="btn btn-ghost" href="#contacts">Узнать стоимость</a>
+    </article>
+    
+    <article class="work-card">
+      <div class="work-img">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop" alt="Ремонт компьютера на дому. Чита" loading="lazy" decoding="async">
+      </div>
+      <h3>Ремонт компьютера на дому. Чита</h3>
+      <a class="btn btn-ghost" href="#contacts">Узнать стоимость</a>
+    </article>
+
+    <article class="work-card">
+      <div class="work-img">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Компьютерная помощь на дому. Чита" loading="lazy" decoding="async">
+      </div>
+      <h3>Компьютерная помощь на дому. Чита</h3>
+      <a class="btn btn-ghost" href="#contacts">Узнать стоимость</a>
+    </article>
+  </div>
+</section>
+
+<section class="faq container" id="faq">
+  <h2 class="section-title">Причины частых неисправностей</h2>
+  <div class="accordion">
+    <details open>
+      <summary>Компьютер не включается</summary>
+      <ul>
+        <li>Отсутствует подача питания</li>
+        <li>Повреждена материнская плата</li>
+        <li>Залитие жидкостью</li>
+        <li>Неисправность процессора</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Нет изображения</summary>
+      <ul>
+        <li>Неисправна видеокарта или кабель</li>
+        <li>Слетели драйверы</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Не загружается Windows</summary>
+      <ul>
+        <li>Ошибки загрузчика/файлов системы</li>
+        <li>Проблемы с диском</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Сильно шумит и греется</summary>
+      <ul>
+        <li>Забит пылью кулер/радиатор</li>
+        <li>Засохшая термопаста</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Сам выключается или перезагружается</summary>
+      <ul>
+        <li>Перегрев, БП или оперативная память</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Завис после обновления</summary>
+      <ul>
+        <li>Конфликт драйверов, повреждение файлов</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Всплывает реклама/баннеры</summary>
+      <ul>
+        <li>Вирусы или adware‑расширения</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Тормозит или долго включается</summary>
+      <ul>
+        <li>Фоновое ПО, HDD вместо SSD, нехватка ОЗУ</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="about container" id="about">
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title" style="text-align:left">Что мы предлагаем</h2>
+      <ul class="feature-list">
+        <li>Срочную компьютерную помощь на дому с выездом от 30–60 минут</li>
+        <li>Удалённую онлайн‑помощь</li>
+        <li>Ремонт и замену комплектующих компьютера</li>
+        <li>Ремонт клавиатуры, материнской платы, разъёмов</li>
+        <li>Ремонт видеокарты, матрицы монитора, блока питания</li>
+        <li>Полную чистку системы охлаждения от пыли</li>
+        <li>Восстановление и переустановку ОС и программ</li>
+      </ul>
+      <p class="muted">Диагностика всегда бесплатна. Если требуется сложный ремонт, предложим доставку в сервис и согласуем цену до начала работ.</p>
+    </div>
+
+    <div>
+      <h2 class="section-title" style="text-align:left">Как мы работаем</h2>
+      <ol class="steps-list">
+        <li>Звонок или заявка — консультируем.</li>
+        <li>Согласовываем время и адрес выезда.</li>
+        <li>Проводим диагностику и называем стоимость.</li>
+        <li>Выполняем ремонт или настраиваем систему.</li>
+        <li>Вы оплачиваете удобным способом и получаете гарантию.</li>
+      </ol>
+      <p class="muted">Работаем по Чите и пригородам. Подберём комплектующие, перенесём данные, настроим сеть и периферию.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="latest-reviews" style="padding:20px 0 40px">
+  <h2 class="section-title">Последние отзывы</h2>
+  <div class="works-grid">
+    {% for r in latest_reviews %}
+    <article class="work-card">
+      <h3 style="margin:0 0 6px">{{ r.name }}</h3>
+      <div class="review-rating" style="margin:0 0 8px">
+        {% for i in "12345" %}
+          <span class="review-star {% if forloop.counter <= r.rating %}active{% endif %}">★</span>
+        {% endfor %}
+      </div>
+      <p style="color:var(--muted)">{{ r.text|truncatechars:160 }}</p>
+      <a class="btn btn-ghost" href="/reviews/">Все отзывы</a>
+    </article>
+    {% empty %}
+            <article class="work-card">
+          <h3 style="margin:0 0 6px">Алексей Петров</h3>
+          <div class="review-rating" style="margin:0 0 8px">
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+          </div>
+          <p style="color:var(--muted)">Отличный сервис! Мастер приехал через 40 минут, быстро диагностировал проблему и починил ноутбук. Цена оказалась даже меньше, чем обещали. Рекомендую!</p>
+          <a class="btn btn-ghost" href="/reviews/">Все отзывы</a>
+        </article>
+        <article class="work-card">
+          <h3 style="margin:0 0 6px">Мария Сидорова</h3>
+          <div class="review-rating" style="margin:0 0 8px">
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+          </div>
+          <p style="color:var(--muted)">Спасибо за быструю помощь! Компьютер не включался, мастер приехал в тот же день и всё исправил. Очень вежливый и профессиональный подход.</p>
+          <a class="btn btn-ghost" href="/reviews/">Все отзывы</a>
+        </article>
+        <article class="work-card">
+          <h3 style="margin:0 0 6px">Дмитрий Козлов</h3>
+          <div class="review-rating" style="margin:0 0 8px">
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+            <span class="review-star active">★</span>
+          </div>
+          <p style="color:var(--muted)">Заказывал чистку компьютера от пыли. Работа выполнена качественно, теперь не греется и не шумит. Буду обращаться ещё!</p>
+          <a class="btn btn-ghost" href="/reviews/">Все отзывы</a>
+        </article>
+    {% endfor %}
+  </div>
+  <div style="margin-top:12px">
+    <a class="btn btn-primary" href="/reviews/">Посмотреть ещё</a>
+    {% if user.is_authenticated %}
+    <a class="btn btn-ghost" href="/reviews/" style="margin-left:8px">Оставить отзыв</a>
+    {% else %}
+    <button onclick="window.openAuthModal('login')" class="btn btn-ghost" style="margin-left:8px">Оставить отзыв</button>
+    {% endif %}
+  </div>
+</section>
+
+<section id="contacts" class="contacts container">
+  <h2>Контакты</h2>
+  <div class="contact-row">
+    <a class="phone-big" href="tel:88003027886">8 (800) 302-78-86</a>
+    <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+  <p class="note">Работаем по городу Чита и пригородам</p>
+  
+  
+</section>
+{% endblock %}
+

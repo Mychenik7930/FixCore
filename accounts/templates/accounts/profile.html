@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="container" style="padding:32px 0 56px">
+  <h1 class="section-title" style="text-align:left">Профиль</h1>
+  <div class="tile" style="display:grid; grid-template-columns:160px 1fr; gap:16px; align-items:start">
+    <div>
+      {% if request.user.profile.avatar %}
+      <img src="{{ request.user.profile.avatar.url }}" alt="avatar" style="width:160px; height:160px; object-fit:cover; border-radius:12px; border:1px solid #161d27" />
+      {% else %}
+      <div style="width:160px;height:160px;border-radius:12px;border:1px solid #161d27;display:grid;place-items:center;color:#9aa6b2">Нет фото</div>
+      {% endif %}
+    </div>
+    <div>
+      <p><strong>Логин:</strong> {{ request.user.username }}</p>
+      <p><strong>E-mail:</strong> {{ request.user.email }}</p>
+      <p><strong>Телефон:</strong> {{ request.user.profile.phone }}</p>
+      <a class="btn btn-primary" href="/accounts/profile/edit/">Редактировать</a>
+      <a class="btn btn-ghost" href="/accounts/logout/" style="margin-left:8px">Выйти</a>
+    </div>
+  </div>
+
+  <h2 class="price-group-title">История заявок</h2>
+  {% if request.user.service_requests.all %}
+    <div class="requests-list">
+      {% for req in request.user.service_requests.all %}
+      <div class="request-card">
+        <div class="request-header">
+          <h3 style="margin:0 0 8px; color:#fff">{{ req.title }}</h3>
+          <div class="request-meta">
+            <span class="request-status status-{{ req.status }}">
+              {% if req.status == 'in_progress' %}В обработке
+              {% elif req.status == 'completed' %}Выполнена
+              {% elif req.status == 'rejected' %}Отклонена
+              {% else %}{{ req.status }}{% endif %}
+            </span>
+            <span class="request-date">{{ req.created_at|date:'d.m.Y H:i' }}</span>
+          </div>
+        </div>
+        <div class="request-description">
+          <p style="margin:0; color:var(--muted); white-space:pre-line">{{ req.description }}</p>
+          {% if req.admin_notes %}
+          <div style="margin-top:12px; padding-top:12px; border-top:1px solid #1a2230">
+            <p style="margin:0; color:#ffc107; font-size:14px"><strong>Заметка администратора:</strong></p>
+            <p style="margin:4px 0 0; color:var(--muted); white-space:pre-line">{{ req.admin_notes }}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="text-align:center; padding:40px 20px">
+      <p style="margin:0; color:var(--muted); font-size:16px">У вас пока нет заявок</p>
+      <p style="margin:8px 0 0; color:var(--muted); font-size:14px">Создайте заявку на вызов мастера с главной страницы</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+

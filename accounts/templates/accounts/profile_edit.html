@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="container" style="padding:32px 0 56px">
+  <h1 class="section-title" style="text-align:left">Редактирование профиля</h1>
+  <form class="tile" method="post" enctype="multipart/form-data" style="max-width:640px">
+    {% csrf_token %}
+    <label style="display:block;margin:8px 0;color:#9aa6b2">E-mail</label>
+    <input name="email" value="{{ request.user.email }}" style="margin-bottom:10px;padding:10px;border-radius:8px;border:1px solid #1a2230;background:rgba(16,20,27,.6);color:#fff" />
+    <label style="display:block;margin:8px 0;color:#9aa6b2">Телефон</label>
+    <input name="phone" value="{{ profile.phone }}" style="margin-bottom:10px;padding:10px;border-radius:8px;border:1px solid #1a2230;background:rgba(16,20,27,.6);color:#fff" />
+    <label style="display:block;margin:8px 0;color:#9aa6b2">Аватар</label>
+    <div class="upload">
+      <input id="avatarInput" type="file" name="avatar" accept="image/*" />
+      <label for="avatarInput" class="upload-btn">Выбрать файл</label>
+      <span class="upload-filename" id="avatarFilename">Файл не выбран</span>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn btn-primary">Сохранить</button>
+      <a class="btn btn-ghost" href="/accounts/profile/" style="margin-left:8px">Отмена</a>
+    </div>
+  </form>
+  <script>
+    (function(){
+      const input = document.getElementById('avatarInput');
+      const nameBox = document.getElementById('avatarFilename');
+      if(!input || !nameBox) return;
+      input.addEventListener('change', function(){
+        const f = input.files && input.files[0];
+        nameBox.textContent = f ? f.name : 'Файл не выбран';
+      });
+    })();
+  </script>
+</section>
+{% endblock %}
+

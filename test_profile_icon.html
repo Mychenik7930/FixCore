@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест иконки профиля</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0c10;
+            color: #fff;
+            padding: 20px;
+        }
+        .test-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .btn-profile {
+            margin-left: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7c5cff, #ff0096);
+            border: none;
+            color: #061015;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(124,92,255,.25);
+            transition: transform .15s ease, box-shadow .25s ease;
+            cursor: pointer;
+        }
+        .btn-profile:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 40px rgba(124,92,255,.35);
+        }
+        .btn-profile svg {
+            transition: all .15s ease;
+            stroke: currentColor;
+        }
+        .btn-profile:hover svg {
+            transform: scale(1.1);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,.3));
+        }
+        .btn-profile[data-auth="1"] {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .btn-profile[data-auth="1"]:hover {
+            box-shadow: 0 16px 40px rgba(16,185,129,.35);
+        }
+        .mobile {
+            width: 32px;
+            height: 32px;
+        }
+        .mobile svg {
+            width: 16px;
+            height: 16px;
+        }
+        .small {
+            width: 28px;
+            height: 28px;
+        }
+        .small svg {
+            width: 14px;
+            height: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест иконки профиля</h1>
+    
+    <div class="test-container">
+        <span>Обычная кнопка:</span>
+        <button class="btn-profile" data-auth="0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20.5899 22C20.5899 18.13 16.7399 15 11.9999 15C7.25991 15 3.40991 18.13 3.40991 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="test-container">
+        <span>Авторизованный пользователь:</span>
+        <button class="btn-profile" data-auth="1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20.5899 22C20.5899 18.13 16.7399 15 11.9999 15C7.25991 15 3.40991 18.13 3.40991 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="test-container">
+        <span>Мобильная версия:</span>
+        <button class="btn-profile mobile" data-auth="0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20.5899 22C20.5899 18.13 16.7399 15 11.9999 15C7.25991 15 3.40991 18.13 3.40991 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="test-container">
+        <span>Маленький экран:</span>
+        <button class="btn-profile small" data-auth="0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20.5899 22C20.5899 18.13 16.7399 15 11.9999 15C7.25991 15 3.40991 18.13 3.40991 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    
+    <p>Наведите курсор на кнопки для проверки анимаций</p>
+</body>
+</html>

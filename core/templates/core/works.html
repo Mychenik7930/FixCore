@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="container" style="padding:32px 0 56px">
+  <h1 class="section-title" style="text-align:left">Наши работы</h1>
+  <div class="works-grid">
+    {% for it in items %}
+    <article class="work-card">
+      <div class="work-img">
+        <img src="{{ it.img }}" alt="{{ it.title }}">
+      </div>
+      <h3>{{ it.title }}</h3>
+      <a class="btn btn-ghost" href="/contacts">Заказать похожее</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+
